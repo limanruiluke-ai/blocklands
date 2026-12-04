@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111a24">
+    <title>Blocklands — A Tiny Voxel Sandbox</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main id="game">
+      <div id="world-label"><span class="world-mark">B</span><span>BLOCKLANDS<small>FIELD NOTES · 01</small></span></div>
+      <div id="coords">X 0&nbsp;&nbsp; Y 0&nbsp;&nbsp; Z 0</div>
+      <div id="room-pill" class="hidden"><span class="status-dot"></span><span id="room-status">OFFLINE</span><strong id="room-code-label"></strong><button id="copy-room-link" type="button">COPY LINK</button><button id="leave-room" type="button">LEAVE</button></div>
+      <section id="copy-link-fallback" class="hidden" aria-label="Room invite link">
+        <button id="close-copy-link" type="button" aria-label="Close invite link">×</button>
+        <strong>Copy this invite link</strong>
+        <input id="copy-link-value" type="text" readonly aria-label="Invite link">
+        <small>Clipboard access was unavailable. Select the link and press Ctrl+C.</small>
+      </section>
+      <div id="player-status" class="hidden"><span id="player-name-label">Wanderer</span><span class="health-track"><i id="health-fill"></i></span><strong id="health-value">100</strong><span id="kill-count">K 0</span></div>
+
+      <div id="crosshair" aria-hidden="true"><i></i><b></b></div>
+      <div id="target-hint" aria-live="polite"></div>
+      <section id="survival-hud">
+        <div class="vital-row"><span>HEARTS</span><div class="vital-track"><i id="survival-health-fill"></i></div><b id="survival-health-value">100</b></div>
+        <div id="hunger-row" class="vital-row"><span>HUNGER</span><div class="vital-track hunger-track"><i id="hunger-fill"></i></div><b id="hunger-value">100</b></div>
+        <div class="journal-heading"><span>TRAIL JOURNAL</span><button id="journal-toggle" type="button">J</button></div>
+        <div id="quest-title">Gather your first supplies</div>
+        <div class="quest-track"><i id="quest-fill"></i></div>
+        <div id="quest-progress">0 / 5 logs</div>
+        <button id="bag-button" type="button">BAG &amp; CRAFT <kbd>E</kbd></button>
+        <button id="achievement-button" type="button">ACHIEVEMENTS <span id="achievement-count">0 / 15</span></button>
+      </section>
+      <div id="creative-actions" class="hidden">
+        <button id="creative-bag-button" type="button">BAG &amp; CRAFT <kbd>E</kbd></button>
+        <button id="creative-achievements-button" type="button">BADGES <span id="creative-achievement-count">0 / 15</span></button>
+      </div>
+
+      <section id="inventory-panel" class="hidden" aria-label="Inventory and crafting">
+        <header><div><span class="card-eyebrow">YOUR PACK</span><h2>Inventory &amp; craft</h2></div><button id="close-bag" type="button" aria-label="Close inventory">×</button></header>
+        <div id="inventory-list"></div>
+        <div id="weapon-loadout"></div>
+        <div class="craft-heading"><span>FIELD RECIPES</span><small>Materials are spent when crafted</small></div>
+        <div id="recipe-list"></div>
+        <div class="inventory-hint">Press <kbd>R</kbd> to eat a trail meal</div>
+      </section>
+
+      <section id="achievement-panel" class="hidden" aria-label="Achievements">
+        <header><div><span class="card-eyebrow">MILESTONES</span><h2>Achievements</h2></div><button id="close-achievements" type="button" aria-label="Close achievements">×</button></header>
+        <div id="achievement-progress"></div>
+        <div id="achievement-list"></div>
+      </section>
+
+      <section id="hotbar" aria-label="Block selection">
+        <button class="slot selected" data-block="grass" title="Grass block (1)"><span class="block-icon grass-icon"></span><kbd>1</kbd></button>
+        <button class="slot" data-block="dirt" title="Dirt block (2)"><span class="block-icon dirt-icon"></span><kbd>2</kbd></button>
+        <button class="slot" data-block="stone" title="Stone block (3)"><span class="block-icon stone-icon"></span><kbd>3</kbd></button>
+        <button class="slot" data-block="sand" title="Sand block (4)"><span class="block-icon sand-icon"></span><kbd>4</kbd></button>
+        <button class="slot" data-block="wood" title="Wood block (5)"><span class="block-icon wood-icon"></span><kbd>5</kbd></button>
+        <button class="slot" data-block="campfire" title="Campfire (6)"><span class="block-icon campfire-icon"></span><kbd>6</kbd></button>
+      </section>
+
+      <section id="controls-card">
+        <span class="card-eyebrow">YOUR FIELD GUIDE</span>
+        <div class="guide-row"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Move around</span></div>
+        <div class="guide-row"><kbd>SPACE</kbd><span>Jump</span></div>
+        <div class="guide-row"><kbd>LMB</kbd><span>Break a block</span></div>
+        <div class="guide-row"><kbd>RMB</kbd><span>Place a block</span></div>
+        <div class="guide-row"><kbd>F</kbd><span>Hit a nearby player</span></div>
+        <div class="guide-row"><kbd>1–6</kbd><span>Choose a block</span></div>
+        <div class="guide-row"><kbd>E</kbd><span>Bag &amp; craft</span></div>
+        <div class="guide-row"><kbd>R</kbd><span>Eat a trail meal</span></div>
+        <div class="guide-foot">ESC to release your cursor</div>
+      </section>
+
+      <div id="toast-message" aria-hidden="true"></div>
+
+      <section id="mobile-controls" aria-label="Touch controls">
+        <div id="joystick-area">
+          <div id="joystick-base"><div id="joystick-thumb"></div></div>
+          <span>MOVE</span>
+        </div>
+        <div class="touch-actions">
+          <button id="touch-jump" type="button">JUMP</button>
+          <button id="touch-break" type="button">MINE</button>
+          <button id="touch-place" type="button">PLACE</button>
+          <button id="touch-attack" class="hidden" type="button">HIT</button>
+        </div>
+      </section>
+
+      <section id="welcome" class="welcome">
+        <div class="welcome-card">
+          <div class="welcome-brand"><span class="world-mark">B</span> BLOCKLANDS <span class="online-tag">EARLY ACCESS</span></div>
+          <h1>Make a world.<br><em>Make it yours.</em></h1>
+          <p>Roam the hills, shape the land, and invite a friend into your little corner of the wild.</p>
+          <div class="mode-picker" role="group" aria-label="Game mode">
+            <button type="button" data-mode="survival" class="mode-option active"><strong>✦ SURVIVAL</strong><small>Gather · craft · endure</small></button>
+            <button type="button" data-mode="creative" class="mode-option"><strong>◇ CREATIVE</strong><small>Build without limits</small></button>
+            <button type="button" data-mode="pvp" class="mode-option"><strong>⚔ PVP ARENA</strong><small>Online duels · gear up</small></button>
+          </div>
+          <label class="field-label" for="player-name">YOUR NAME</label>
+          <input id="player-name" class="text-field" maxlength="16" value="Wanderer" autocomplete="nickname">
+          <div class="server-options">
+            <label class="field-label" for="server-url">MULTIPLAYER SERVER</label>
+            <input id="server-url" class="text-field" value="ws://localhost:3001" spellcheck="false" autocomplete="url">
+            <small>Use localhost for this computer, or a friend's server address.</small>
+          </div>
+          <div id="menu-actions" class="menu-actions">
+            <button id="solo-button" class="play-button" type="button">Play solo <span>→</span></button>
+            <button id="host-button" class="secondary-button" type="button">Host a friend <span>＋</span></button>
+            <button id="show-join-button" class="text-button" type="button">I have a room code</button>
+          </div>
+          <div id="join-form" class="join-form hidden">
+            <label class="field-label" for="room-code">ROOM CODE</label>
+            <input id="room-code" class="text-field room-code-input" maxlength="6" placeholder="e.g. 7K2P" autocomplete="off">
+            <button id="join-button" class="play-button" type="button">Join a friend <span>→</span></button>
+            <button id="back-button" class="text-button" type="button">← Back</button>
+          </div>
+          <div id="connection-state" role="status"></div>
+          <button id="play-button" class="play-button hidden" type="button">Enter the world <span>→</span></button>
+          <button id="open-mods-button" class="secondary-button mods-open-button" type="button">Browse &amp; manage mods <span>55</span></button>
+          <section id="mod-browser" class="hidden" aria-label="Built-in game modifiers">
+            <header><div><span class="card-eyebrow">INSTALLED MODS</span><h2>Mod browser</h2><p>Enable or disable installed mods. Packages are validated data; scripts never run.</p><a class="portal-link" href="/mod-portal.html" target="_blank" rel="noopener">Open Official &amp; Community Mod Portal ↗</a></div><button id="close-mods-button" type="button" aria-label="Close mod browser">×</button></header>
+            <div class="mod-browser-tools">
+              <input id="mod-search" class="text-field" type="search" placeholder="Search modifiers" aria-label="Search modifiers">
+              <select id="mod-category" class="text-field" aria-label="Filter by category"><option value="all">All categories</option></select>
+              <button id="disable-all-mods" class="text-button" type="button">Disable all</button>
+              <span id="mod-enabled-count">0 enabled</span>
+            </div>
+            <div id="mod-list"></div>
+          </section>
+          <div class="welcome-note">DESKTOP: WASD + MOUSE &nbsp; · &nbsp; TOUCH: JOYSTICK + SWIPE</div>
+        </div>
+      </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
+    <script src="mods.js"></script>
+    <script src="mod-system.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

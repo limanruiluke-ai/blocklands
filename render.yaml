@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: blocklands
+    runtime: node
+    plan: free
+    rootDir: browser-game
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production

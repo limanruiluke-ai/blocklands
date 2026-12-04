@@ -1,0 +1,16 @@
+{
+  "name": "blocklands-voxel-sandbox",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser voxel sandbox with optional two-player online rooms",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
